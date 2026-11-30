@@ -55,3 +55,6 @@ float32 age_estop_wireless
 float32 age_estop
 float32 age_gauge
 float32 age_speed_precise
+# AVC Auto_Command(0x200) CAN 프레임 마지막 수신. age_avc_cmd 는 can_parser 가 수신과 무관하게
+# 주기 발행하는 avc_msg 토픽 기준이라 CAN1 이 끊겨도 갱신된다(2026-11-30 실차) — 통신 판단은 이것으로
+float32 age_avc_can
