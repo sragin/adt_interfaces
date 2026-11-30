@@ -1,5 +1,5 @@
 # AVC(상위 자율주행 제어기)로 실제 송신한 응답 프레임 값.
-# 프로토콜 v3.1  0x220 Response_Status / 0x221 Response_Car.
+# 프로토콜 v3.2  0x220 Response_Status / 0x221 Response_Car (v3.2 에서 0x221 에 FNR 추가).
 # can_sender 가 CAN 송신 직후 발행하고 status_publisher 가 모아서 vehicle_status 로 내보낸다.
 
 # MODE_FB
@@ -28,6 +28,7 @@ bool steer_angle_valid
 uint8 acc_fb                # %
 uint8 brake_fb              # %
 uint8 dump_angle            # degree. 255: 무효(미배선)
+uint8 fnr                   # 차량(변속기)이 받아들인 FNR: 0 N, 1 F, 2 R. 255: 무효(차량 CAN 미수신). v3.2
 uint8 car_alive_cnt
 
 # CAN1 송신 성공 여부. false 면 버스 오류로 AVC 가 이 값을 받지 못했다.
